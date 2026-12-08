@@ -12,91 +12,140 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- CUSTOM PROFESSIONAL CSS (NO EMOJIS / CLEAN ENTERPRISE THEME) ---
+# --- CUSTOM PROFESSIONAL CSS (HIGHLIGHTED KPI CARDS + UNDERLINED NAV TABS) ---
 st.markdown("""
     <style>
     /* Main background and typography */
     .stApp {
-        background-color: #f8fafc;
+        background-color: #f1f5f9;
         color: #1e293b;
         font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
     
     /* Header Banner */
     .main-header {
-        background-color: #0f172a;
-        padding: 1.5rem 2rem;
-        border-radius: 8px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 1.6rem 2rem;
+        border-radius: 10px;
         margin-bottom: 1.5rem;
-        border-left: 5px solid #2563eb;
+        border-left: 6px solid #2563eb;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
     }
     .main-header h1 {
         color: #ffffff;
         font-size: 1.75rem;
-        font-weight: 600;
+        font-weight: 700;
         margin: 0;
         letter-spacing: -0.01em;
     }
     .main-header p {
-        color: #94a3b8;
+        color: #cbd5e1;
         font-size: 0.95rem;
-        margin: 0.35rem 0 0 0;
+        margin: 0.4rem 0 0 0;
     }
 
-    /* Metric Cards */
-    div[data-testid="metric-container"] {
+    /* Highlighted Custom KPI Cards */
+    .kpi-card {
         background-color: #ffffff;
+        border-radius: 10px;
+        padding: 1.15rem 1.25rem;
         border: 1px solid #e2e8f0;
-        padding: 1rem 1.25rem;
-        border-radius: 8px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        border-top: 4px solid #2563eb;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    div[data-testid="metric-container"] label {
-        color: #64748b;
-        font-size: 0.82rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+    .kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
     }
-    div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #0f172a;
-        font-size: 1.7rem;
+    .kpi-card.danger {
+        border-top-color: #dc2626;
+        background: linear-gradient(180deg, #fef2f2 0%, #ffffff 35%);
+    }
+    .kpi-card.warning {
+        border-top-color: #d97706;
+    }
+    .kpi-card.purple {
+        border-top-color: #4f46e5;
+    }
+    .kpi-card.slate {
+        border-top-color: #0284c7;
+    }
+    .kpi-label {
+        color: #475569;
+        font-size: 0.78rem;
         font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.35rem;
+    }
+    .kpi-value {
+        color: #0f172a;
+        font-size: 1.85rem;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 0.3rem;
+    }
+    .kpi-card.danger .kpi-value {
+        color: #b91c1c;
+    }
+    .kpi-sub {
+        font-size: 0.80rem;
+        font-weight: 600;
+        color: #64748b;
+    }
+    .kpi-card.danger .kpi-sub {
+        color: #dc2626;
+    }
+
+    /* Navigation Tabs with Full Bottom Border & Active Underline */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 1.5rem;
+        background-color: #ffffff;
+        padding: 0.4rem 1.25rem 0 1.25rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        border-bottom: 2px solid #cbd5e1;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .stTabs [data-baseweb="tab"] {
+        background-color: transparent;
+        padding: 0.75rem 0.25rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #64748b;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+    }
+    .stTabs [data-baseweb="tab"]:hover {
+        color: #0f172a;
+        border-bottom: 3px solid #94a3b8;
+    }
+    .stTabs [aria-selected="true"] {
+        color: #1d4ed8 !important;
+        border-bottom: 3px solid #1d4ed8 !important;
+    }
+    /* Hide Streamlit's default sliding red highlight bar so custom underline is crisp */
+    .stTabs [data-baseweb="tab-highlight"] {
+        background-color: #1d4ed8 !important;
+        height: 3px !important;
     }
 
     /* Section Containers */
     .section-title {
         font-size: 1.15rem;
-        font-weight: 600;
+        font-weight: 700;
         color: #0f172a;
-        border-bottom: 2px solid #e2e8f0;
-        padding-bottom: 0.4rem;
-        margin-top: 0.5rem;
-        margin-bottom: 1rem;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 0.45rem;
+        margin-top: 0.75rem;
+        margin-bottom: 1.15rem;
     }
 
     /* Sidebar Styling */
     section[data-testid="stSidebar"] {
         background-color: #ffffff;
         border-right: 1px solid #e2e8f0;
-    }
-    
-    /* Clean Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        border-bottom: 1px solid #cbd5e1;
-    }
-    .stTabs [data-baseweb="tab"] {
-        background-color: #f1f5f9;
-        border-radius: 6px 6px 0 0;
-        padding: 0.6rem 1.2rem;
-        font-weight: 600;
-        color: #475569;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #ffffff;
-        color: #1d4ed8;
-        border-top: 3px solid #1d4ed8;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -167,21 +216,62 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# --- TOP KPI METRIC ROW ---
-kpi1, kpi2, kpi3, kpi4, kpi5 = st.columns(5)
-
+# --- TOP HIGHLIGHTED KPI CARDS ---
 total_accts = len(filtered_df)
 high_risk_accts = (filtered_df['risk_level'] == 'High Risk').sum()
 high_risk_pct = (high_risk_accts / total_accts * 100) if total_accts > 0 else 0
 avg_risk = filtered_df['risk_score'].mean() if total_accts > 0 else 0
 network_linked = (filtered_df['network_degree'] > 0).sum()
+network_pct = (network_linked / total_accts * 100) if total_accts > 0 else 0
 night_posters = (filtered_df['is_night_post'] == 1).sum()
+night_pct = (night_posters / total_accts * 100) if total_accts > 0 else 0
 
-kpi1.metric("Monitored Accounts", f"{total_accts:,}")
-kpi2.metric("High-Risk Flagged", f"{high_risk_accts:,}", f"{high_risk_pct:.1f}% of selection", delta_color="inverse")
-kpi3.metric("Mean Risk Score", f"{avg_risk:.1f} / 100")
-kpi4.metric("Network-Clustered", f"{network_linked:,}")
-kpi5.metric("Late-Night Activity", f"{night_posters:,}")
+kpi1, kpi2, kpi3, kpi4, kpi5 = st.columns(5)
+
+with kpi1:
+    st.markdown(f"""
+        <div class="kpi-card">
+            <div class="kpi-label">Monitored Accounts</div>
+            <div class="kpi-value">{total_accts:,}</div>
+            <div class="kpi-sub">Active filtered dataset</div>
+        </div>
+    """, unsafe_allow_html=True)
+
+with kpi2:
+    st.markdown(f"""
+        <div class="kpi-card danger">
+            <div class="kpi-label">High-Risk Flagged</div>
+            <div class="kpi-value">{high_risk_accts:,}</div>
+            <div class="kpi-sub">{high_risk_pct:.1f}% of selected accounts</div>
+        </div>
+    """, unsafe_allow_html=True)
+
+with kpi3:
+    st.markdown(f"""
+        <div class="kpi-card warning">
+            <div class="kpi-label">Mean Risk Score</div>
+            <div class="kpi-value">{avg_risk:.1f} / 100</div>
+            <div class="kpi-sub">Ensemble probability index</div>
+        </div>
+    """, unsafe_allow_html=True)
+
+with kpi4:
+    st.markdown(f"""
+        <div class="kpi-card purple">
+            <div class="kpi-label">Network-Clustered</div>
+            <div class="kpi-value">{network_linked:,}</div>
+            <div class="kpi-sub">{network_pct:.1f}% shared-hashtag links</div>
+        </div>
+    """, unsafe_allow_html=True)
+
+with kpi5:
+    st.markdown(f"""
+        <div class="kpi-card slate">
+            <div class="kpi-label">Late-Night Activity</div>
+            <div class="kpi-value">{night_posters:,}</div>
+            <div class="kpi-sub">{night_pct:.1f}% posted 12 AM - 5 AM</div>
+        </div>
+    """, unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
@@ -202,7 +292,6 @@ with tab1:
     col_left, col_right = st.columns(2)
     
     with col_left:
-        # Chart 1: Risk Score Histogram
         fig_hist = px.histogram(
             filtered_df,
             x="risk_score",
@@ -219,13 +308,12 @@ with tab1:
         fig_hist.update_layout(
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=45, b=20),
+            margin=dict(l=20, r=20, t=55, b=20),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         st.plotly_chart(fig_hist, use_container_width=True)
 
     with col_right:
-        # Chart 2: Hourly Posting Pattern
         hourly_data = filtered_df.groupby(['post_hour', 'Account Type']).size().reset_index(name='Posts')
         fig_hour = px.line(
             hourly_data,
@@ -245,7 +333,7 @@ with tab1:
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
             xaxis=dict(tickmode='linear', dtick=2),
-            margin=dict(l=20, r=20, t=45, b=20),
+            margin=dict(l=20, r=20, t=55, b=20),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         st.plotly_chart(fig_hour, use_container_width=True)
@@ -253,7 +341,6 @@ with tab1:
     col_bottom_left, col_bottom_right = st.columns(2)
 
     with col_bottom_left:
-        # Chart 3: Follower vs Retweet Scatter (Sampled for crisp performance)
         sample_scatter = filtered_df.sample(min(2500, len(filtered_df)), random_state=42)
         fig_scatter = px.scatter(
             sample_scatter,
@@ -272,13 +359,12 @@ with tab1:
         fig_scatter.update_layout(
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=45, b=20),
+            margin=dict(l=20, r=20, t=55, b=20),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         st.plotly_chart(fig_scatter, use_container_width=True)
 
     with col_bottom_right:
-        # Chart 4: Model Feature Importance
         feature_names = [
             'Retweet Count', 'Mention Count', 'Follower Count', 'Verified',
             'Account Age (Days)', 'Posting Hour', 'Late-Night Flag',
@@ -302,7 +388,7 @@ with tab1:
         fig_imp.update_layout(
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=45, b=20)
+            margin=dict(l=20, r=20, t=55, b=20)
         )
         st.plotly_chart(fig_imp, use_container_width=True)
 
@@ -369,7 +455,6 @@ with tab3:
     grp_col1, grp_col2 = st.columns(2)
     
     with grp_col1:
-        # Top Locations with High Risk Accounts
         loc_risk = (
             filtered_df[filtered_df['risk_level'] == 'High Risk']['Location']
             .value_counts()
@@ -390,12 +475,11 @@ with tab3:
             yaxis={'categoryorder': 'total ascending'},
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=45, b=20)
+            margin=dict(l=20, r=20, t=55, b=20)
         )
         st.plotly_chart(fig_loc, use_container_width=True)
 
     with grp_col2:
-        # Coordinated Hashtag Clusters
         tag_df = filtered_df[filtered_df['Hashtags'].notna() & (filtered_df['Hashtags'] != '')].copy()
         tag_df['post_date'] = tag_df['Created At'].dt.date
         coord_summary = (
