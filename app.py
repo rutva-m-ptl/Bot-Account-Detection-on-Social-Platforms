@@ -311,7 +311,6 @@ with tab1:
             x="risk_score",
             color="risk_level",
             nbins=30,
-            title="Account Risk Score Distribution (0 - 100 Scale)",
             labels={"risk_score": "Bot Risk Score", "count": "Account Count", "risk_level": "Risk Tier"},
             color_discrete_map={
                 "High Risk": "#dc2626",
@@ -320,10 +319,11 @@ with tab1:
             }
         )
         fig_hist.update_layout(
+            title=dict(text="Account Risk Score Distribution (0 - 100 Scale)", y=0.96, x=0.02),
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=55, b=20),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            margin=dict(l=20, r=20, t=85, b=20),
+            legend=dict(title_text="", orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0.02)
         )
         st.plotly_chart(fig_hist, use_container_width=True)
 
@@ -335,7 +335,6 @@ with tab1:
             y="Posts",
             color="Account Type",
             markers=True,
-            title="24-Hour Posting Cadence (Genuine vs. Automated)",
             labels={"post_hour": "Hour of Day (0 - 23)", "Posts": "Post Volume"},
             color_discrete_map={
                 "Bot Account": "#dc2626",
@@ -344,11 +343,12 @@ with tab1:
         )
         fig_hour.add_vrect(x0=0, x1=5, fillcolor="#94a3b8", opacity=0.15, line_width=0, annotation_text="Odd-Hour Window")
         fig_hour.update_layout(
+            title=dict(text="24-Hour Posting Cadence (Genuine vs. Automated)", y=0.96, x=0.02),
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
             xaxis=dict(tickmode='linear', dtick=2),
-            margin=dict(l=20, r=20, t=55, b=20),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            margin=dict(l=20, r=20, t=85, b=20),
+            legend=dict(title_text="", orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0.02)
         )
         st.plotly_chart(fig_hour, use_container_width=True)
 
@@ -362,7 +362,6 @@ with tab1:
             y="Retweet Count",
             color="risk_level",
             opacity=0.65,
-            title="Engagement Anomaly: Follower Count vs. Retweet Volume",
             labels={"Follower Count": "Follower Count", "Retweet Count": "Retweet Count", "risk_level": "Risk Tier"},
             color_discrete_map={
                 "High Risk": "#dc2626",
@@ -371,10 +370,11 @@ with tab1:
             }
         )
         fig_scatter.update_layout(
+            title=dict(text="Engagement Anomaly: Follower Count vs. Retweet Volume", y=0.96, x=0.02),
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=55, b=20),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            margin=dict(l=20, r=20, t=85, b=20),
+            legend=dict(title_text="", orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0.02)
         )
         st.plotly_chart(fig_scatter, use_container_width=True)
 
@@ -396,13 +396,13 @@ with tab1:
             x="Importance",
             y="Feature",
             orientation='h',
-            title="Top 10 Predictive Signals Driving Risk Scores",
             color_discrete_sequence=["#1e3a8a"]
         )
         fig_imp.update_layout(
+            title=dict(text="Top 10 Predictive Signals Driving Risk Scores", y=0.96, x=0.02),
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=55, b=20)
+            margin=dict(l=20, r=20, t=85, b=20)
         )
         st.plotly_chart(fig_imp, use_container_width=True)
 
@@ -482,14 +482,14 @@ with tab3:
             x='High-Risk Accounts',
             y='Location',
             orientation='h',
-            title="Top Geographic Hubs for High-Risk Accounts",
             color_discrete_sequence=["#b91c1c"]
         )
         fig_loc.update_layout(
+            title=dict(text="Top Geographic Hubs for High-Risk Accounts", y=0.96, x=0.02),
             yaxis={'categoryorder': 'total ascending'},
             plot_bgcolor="#ffffff",
             paper_bgcolor="#ffffff",
-            margin=dict(l=20, r=20, t=55, b=20)
+            margin=dict(l=20, r=20, t=65, b=20)
         )
         st.plotly_chart(fig_loc, use_container_width=True)
 
