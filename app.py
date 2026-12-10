@@ -3,7 +3,8 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
-import joblib
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
@@ -125,7 +126,6 @@ st.markdown("""
         color: #1d4ed8 !important;
         border-bottom: 3px solid #1d4ed8 !important;
     }
-    /* Hide Streamlit's default sliding red highlight bar so custom underline is crisp */
     .stTabs [data-baseweb="tab-highlight"] {
         background-color: #1d4ed8 !important;
         height: 3px !important;
@@ -150,20 +150,17 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# --- LOAD DATA & ARTIFACTS ---
+# --- LOAD DATA & TRAIN CACHED MODEL ---
 @st.cache_data
 def load_data():
-    df = pd.read_csv('data/scored_accounts.csv')
-    df['Created At'] = pd.to_datetime(df['Created At'])
-    df['Account Type'] = df['Bot Label'].map({0: 'Genuine User', 1: 'Bot Account'})
-    df['Verification Status'] = df['Verified'].map({0: 'Unverified', 1: 'Verified'})
-    return df
+    data = pd.read_csv('data/scored_accounts.csv')
+    data['Created At'] = pd.to_datetime(data['Created At'])
+    data['Account Type'] = data['Bot Label'].map({0: 'Genuine User', 1: 'Bot Account'})
+    data['Verification Status'] = data['Verified'].map({0: 'Unverified', 1: 'Verified'})
+    return data
 
 @st.cache_resource
 def load_model():
-    from sklearn.preprocessing import StandardScaler
-    from sklearn.ensemble import RandomForestClassifier
-
     feature_cols = [
         'Retweet Count', 'Mention Count', 'Follower Count', 'Verified',
         'account_age_days', 'post_hour', 'is_night_post',
@@ -175,12 +172,15 @@ def load_model():
     X = train_df[feature_cols]
     y = train_df['Bot Label']
 
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
+    scaler_obj = StandardScaler()
+    X_scaled = scaler_obj.fit_transform(X)
 
-    model = RandomForestClassifier(n_estimators=100, max_depth=12, random_state=42, n_jobs=-1)
-    model.fit(X_scaled, y)
-    return model, scaler
+    clf = RandomForestClassifier(n_estimators=100, max_depth=12, random_state=42, n_jobs=-1)
+    clf.fit(X_scaled, y)
+    return clf, scaler_obj
+
+df = load_data()
+model, scaler = load_model()
 
 # --- SIDEBAR FILTERS ---
 st.sidebar.markdown("### Control Panel")
