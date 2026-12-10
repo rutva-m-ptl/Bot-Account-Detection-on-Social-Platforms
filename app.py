@@ -161,12 +161,26 @@ def load_data():
 
 @st.cache_resource
 def load_model():
-    model = joblib.load('models/bot_classifier.pkl')
-    scaler = joblib.load('models/scaler.pkl')
-    return model, scaler
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.ensemble import RandomForestClassifier
 
-df = load_data()
-model, scaler = load_model()
+    feature_cols = [
+        'Retweet Count', 'Mention Count', 'Follower Count', 'Verified',
+        'account_age_days', 'post_hour', 'is_night_post',
+        'username_digits', 'username_length', 'engagement_total',
+        'engagement_per_follower', 'hashtag_count', 'tweet_length',
+        'word_count', 'tfidf_mean', 'shared_location_count', 'network_degree'
+    ]
+    train_df = pd.read_csv('data/featured_bot_data.csv')
+    X = train_df[feature_cols]
+    y = train_df['Bot Label']
+
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X)
+
+    model = RandomForestClassifier(n_estimators=100, max_depth=12, random_state=42, n_jobs=-1)
+    model.fit(X_scaled, y)
+    return model, scaler
 
 # --- SIDEBAR FILTERS ---
 st.sidebar.markdown("### Control Panel")
